@@ -1,0 +1,103 @@
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.tarjeta {
+  width: min(560px, 100%);
+  padding: 2.2rem;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--superficie-alta), var(--superficie));
+  box-shadow: 0 30px 80px -50px #000;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--acento);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+h1 span {
+  color: var(--acento);
+}
+
+.bajada {
+  margin: 0.6rem 0 1.6rem;
+  color: var(--texto-suave);
+}
+
+.flujo {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+}
+
+.flujo div {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #0e141c;
+  font-size: 0.88rem;
+}
+
+.flujo strong {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #04121b;
+  font-size: 0.72rem;
+}
+
+.boton {
+  display: inline-block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--acento), var(--acento-fuerte));
+  color: #04121b;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ayuda {
+  margin: 0.9rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+code {
+  color: var(--acento);
+}
+
+.estado.ok {
+  margin: 0 0 1rem;
+  color: var(--exito);
+}

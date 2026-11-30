@@ -1,0 +1,115 @@
+<header class="barra">
+  <div>
+    <p class="eyebrow">MiniPedidos · EFT</p>
+    <h1>Administración Kafka</h1>
+  </div>
+  <div class="sesion">
+    <span>{{ usuario() }}</span>
+    <a routerLink="/panel">Panel</a>
+    <button type="button" class="secundario" (click)="salir()">Salir</button>
+  </div>
+</header>
+
+<main class="grid">
+  @if (mensaje()) {
+    <pre class="aviso" [class.error]="error()">{{ mensaje() }}</pre>
+  }
+
+  <section class="tarjeta">
+    <h2>Crear tópico</h2>
+    <form (ngSubmit)="crear()">
+      <label>Nombre
+        <input name="nombre" [(ngModel)]="nombre" required>
+      </label>
+      <label>Particiones
+        <input name="particiones" type="number" min="1" max="20" [(ngModel)]="particiones">
+      </label>
+      <label>Réplicas
+        <input name="replicas" type="number" min="1" max="3" [(ngModel)]="replicas">
+      </label>
+      <button type="submit">Crear</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Operaciones sobre un tópico</h2>
+    <form (ngSubmit)="consultar()">
+      <label>Nombre
+        <input name="nombreTopico" [(ngModel)]="nombre" required>
+      </label>
+      <div class="fila">
+        <button type="submit">Consultar</button>
+        <button type="button" class="secundario" (click)="configuracion()">Configuración</button>
+      </div>
+    </form>
+    <form (ngSubmit)="aplicarRetencion()">
+      <label>Retención en días
+        <input name="dias" type="number" min="1" max="365" [(ngModel)]="dias">
+      </label>
+      <button type="submit">Aplicar retención</button>
+    </form>
+    <button type="button" class="peligro" (click)="eliminar()">Eliminar tópico</button>
+  </section>
+
+  <section class="tarjeta ancha">
+    <h2>Tópicos</h2>
+    <div class="chips">
+      @for (topico of topicos(); track topico) {
+        <button type="button" class="chip" (click)="nombre = topico">{{ topico }}</button>
+      } @empty {
+        <p class="vacio">Sin tópicos o Kafka no disponible.</p>
+      }
+    </div>
+    <button type="button" class="secundario" (click)="cargar()">Actualizar</button>
+    <button type="button" class="secundario" (click)="verBrokers()">Ver brokers</button>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Consumer groups</h2>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Grupo</th><th>Estado</th></tr></thead>
+        <tbody>
+          @for (g of grupos(); track g.grupo) {
+            <tr>
+              <td><button type="button" class="enlace" (click)="seleccionarGrupo(g.grupo)">{{ g.grupo }}</button></td>
+              <td>{{ g.estado }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="2">Sin grupos.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <form (ngSubmit)="verGrupo()">
+      <label>Grupo
+        <input name="grupo" [(ngModel)]="grupo">
+      </label>
+      <button type="submit">Ver lag</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Consumer lag</h2>
+    @if (detalle(); as d) {
+      <p class="resumen">{{ d.grupo }} · {{ d.cantidadMiembros }} miembro(s) · lag {{ d.lagTotal }}</p>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Partición</th><th>Actual</th><th>Fin</th><th>Lag</th></tr></thead>
+          <tbody>
+            @for (p of d.particiones; track p.topico + p.particion) {
+              <tr>
+                <td>{{ p.topico }}-{{ p.particion }}</td>
+                <td>{{ p.currentOffset }}</td>
+                <td>{{ p.logEndOffset }}</td>
+                <td>{{ p.lag }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="vacio">Selecciona un grupo para ver su lag.</p>
+    }
+  </section>
+</main>
