@@ -13,6 +13,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/panel/panel').then(m => m.PanelPage)
   },
   {
+    path: 'p3',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/p3/p3').then(m => m.P3Page)
+  },
+  {
     path: 'admin',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/admin/admin').then(m => m.AdminPage)
