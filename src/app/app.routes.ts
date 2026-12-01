@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'panel' },
+  { path: '', pathMatch: 'full', redirectTo: 'p3' },
   {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then(m => m.LoginPage)
