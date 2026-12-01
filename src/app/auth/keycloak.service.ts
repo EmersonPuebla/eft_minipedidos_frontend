@@ -3,12 +3,14 @@ import Keycloak from 'keycloak-js';
 
 /**
  * Envoltorio minimo de keycloak-js.
- * Keycloak corre en http://localhost:8180 con el realm minipedidos.
+ * Por defecto usa el mismo host de la pagina en el puerto 8180; permite
+ * sobreescribirlo con window.__KEYCLOAK_URL__ para un dominio o HTTPS.
  */
 @Injectable({ providedIn: 'root' })
 export class KeycloakService {
   private readonly keycloak = new Keycloak({
-    url: 'http://localhost:8180',
+    url: (window as unknown as { __KEYCLOAK_URL__?: string }).__KEYCLOAK_URL__
+      || `${window.location.protocol}//${window.location.hostname}:8180`,
     realm: 'minipedidos',
     clientId: 'minipedidos-frontend'
   });
