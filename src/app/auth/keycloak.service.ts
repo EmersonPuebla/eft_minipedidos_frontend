@@ -28,8 +28,31 @@ export class KeycloakService {
         pkceMethod: 'S256',
         checkLoginIframe: false
       });
+      this.guardarToken();
+      setInterval(() => this.refrescarToken(), 20000);
     } catch {
       // Si Keycloak no responde, la app sigue cargando y muestra /login.
+    }
+  }
+
+  private guardarToken(): void {
+    const token = this.keycloak.token;
+    if (token) {
+      localStorage.setItem('eft_token', token);
+    } else {
+      localStorage.removeItem('eft_token');
+    }
+  }
+
+  private async refrescarToken(): Promise<void> {
+    if (!this.keycloak.authenticated) {
+      return;
+    }
+    try {
+      await this.keycloak.updateToken(30);
+      this.guardarToken();
+    } catch {
+      localStorage.removeItem('eft_token');
     }
   }
 
@@ -64,6 +87,7 @@ export class KeycloakService {
   }
 
   async logout(): Promise<void> {
+    localStorage.removeItem('eft_token');
     await this.keycloak.logout({
       redirectUri: window.location.origin + '/login'
     });

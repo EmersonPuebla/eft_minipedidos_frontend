@@ -838,9 +838,13 @@
         }
 
         async function api(url, opciones = {}) {
+            // El panel P3 vive dentro de Angular en la EFT. Angular guarda el
+            // JWT en localStorage para que este iframe tambien pueda usarlo.
+            const token = localStorage.getItem("eft_token");
             const respuesta = await fetch(url, {
                 headers: {
                     "Content-Type": "application/json",
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
                     ...(opciones.headers || {})
                 },
                 ...opciones
