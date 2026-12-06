@@ -1,17 +1,20 @@
 <main class="login">
   <section class="panel-p3">
-    @if (cargando()) {
-      <div class="transicion-sesion">
-        <div class="spinner-sesion"></div>
-        <p>Iniciando sesión…</p>
-      </div>
-    } @else if (autenticado()) {
+    @if (autenticado()) {
       <a class="boton" routerLink="/p3">Ir al panel P3</a>
     } @else {
-      <h1>Iniciar sesión</h1>
-      <button type="button" class="boton" (click)="ingresar()">
-        Ingresar con Keycloak
-      </button>
+      @if (cargando()) {
+        <div class="transicion-sesion">
+          <div class="spinner-sesion"></div>
+          <p>Iniciando sesión…</p>
+        </div>
+      }
+
+      @if (mostrarBoton()) {
+        <button type="button" class="boton" (click)="ingresar()">
+          Ingresar con Keycloak
+        </button>
+      }
     }
   </section>
 </main>
