@@ -23,10 +23,7 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(circle at 12% -10%, #173a55 0%, transparent 42%),
-    radial-gradient(circle at 90% 0%, #1b2a3d 0%, transparent 38%),
-    var(--fondo);
+  background: #000;
   color: var(--texto);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
