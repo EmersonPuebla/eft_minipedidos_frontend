@@ -3,10 +3,12 @@ import { KeycloakService } from '../../auth/keycloak.service';
 
 @Component({
   selector: 'app-logout',
-  template: ''
+  templateUrl: './logout.html',
+  styleUrl: './logout.css'
 })
 export class LogoutPage {
   constructor() {
-    void inject(KeycloakService).logout();
+    const auth = inject(KeycloakService);
+    setTimeout(() => void auth.logout(), 700);
   }
 }

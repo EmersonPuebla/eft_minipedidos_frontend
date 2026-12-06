@@ -8,11 +8,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login').then(m => m.LoginPage)
   },
   {
-    path: 'panel',
-    canActivate: [authGuard],
-    loadComponent: () => import('./pages/panel/panel').then(m => m.PanelPage)
-  },
-  {
     path: 'logout',
     loadComponent: () => import('./pages/logout/logout').then(m => m.LogoutPage)
   },
@@ -21,10 +16,5 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./pages/p3/p3').then(m => m.P3Page)
   },
-  {
-    path: 'admin',
-    canActivate: [authGuard],
-    loadComponent: () => import('./pages/admin/admin').then(m => m.AdminPage)
-  },
-  { path: '**', redirectTo: 'panel' }
+  { path: '**', redirectTo: 'p3' }
 ];

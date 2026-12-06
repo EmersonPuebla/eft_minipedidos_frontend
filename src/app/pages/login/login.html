@@ -1,12 +1,16 @@
 <main class="login">
   <section class="panel-p3">
-    <h1>Iniciar sesión</h1>
-
-    @if (autenticado()) {
+    @if (cargando()) {
+      <div class="transicion-sesion">
+        <div class="spinner-sesion"></div>
+        <p>Iniciando sesión…</p>
+      </div>
+    } @else if (autenticado()) {
       <a class="boton" routerLink="/p3">Ir al panel P3</a>
     } @else {
-      <button type="button" class="boton" (click)="ingresar()" [disabled]="cargando()">
-        {{ cargando() ? 'Redirigiendo…' : 'Ingresar con Keycloak' }}
+      <h1>Iniciar sesión</h1>
+      <button type="button" class="boton" (click)="ingresar()">
+        Ingresar con Keycloak
       </button>
     }
   </section>
