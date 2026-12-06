@@ -6,7 +6,8 @@ import { DetalleGrupo, GrupoKafka, TopicoKafka } from '../models';
 @Injectable({ providedIn: 'root' })
 export class KafkaService {
   private readonly http = inject(HttpClient);
-  private readonly api = '/api/admin/kafka';
+  private readonly base = (window as unknown as { __API_BASE__?: string }).__API_BASE__ || '';
+  private readonly api = `${this.base}/api/admin/kafka`;
 
   estado(): Observable<Record<string, unknown>> {
     return this.http.get<Record<string, unknown>>(`${this.api}/estado`);

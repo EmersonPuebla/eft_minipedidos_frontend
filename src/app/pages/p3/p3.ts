@@ -1,15 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { KeycloakService } from '../../auth/keycloak.service';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-p3',
   templateUrl: './p3.html',
   styleUrl: './p3.css'
 })
-export class P3Page {
-  private readonly auth = inject(KeycloakService);
-
-  salir(): void {
-    void this.auth.logout();
-  }
-}
+export class P3Page {}
