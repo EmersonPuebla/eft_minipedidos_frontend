@@ -16,6 +16,7 @@ export class LoginPage {
 
   async ingresar(): Promise<void> {
     this.cargando.set(true);
+    await new Promise((resolve) => setTimeout(resolve, 700));
     try {
       await this.auth.login();
     } finally {

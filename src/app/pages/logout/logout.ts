@@ -9,6 +9,6 @@ import { KeycloakService } from '../../auth/keycloak.service';
 export class LogoutPage {
   constructor() {
     const auth = inject(KeycloakService);
-    setTimeout(() => void auth.logout(), 700);
+    setTimeout(() => void auth.logout(), 1200);
   }
 }
