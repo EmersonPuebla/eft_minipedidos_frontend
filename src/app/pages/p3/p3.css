@@ -11,3 +11,23 @@
   border: 0;
   background: #000;
 }
+
+.salir-p3 {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 10;
+  padding: 8px 14px;
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  background: #1a0d0d;
+  color: #f87171;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.salir-p3:hover {
+  background: #7f1d1d;
+  color: #fff;
+}
