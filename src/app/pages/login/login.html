@@ -1,10 +1,10 @@
 <main class="login">
-  <section class="tarjeta">
-    <p class="eyebrow">DSY1107 · Cloud Native I</p>
-    <h1>MiniPedidos <span>EFT</span></h1>
-    <p class="bajada">
-      RabbitMQ, Kafka, PostgreSQL y autenticación con IDaaS.
-    </p>
+  <section class="panel-p3">
+    <header>
+      <p class="eyebrow">MiniPedidos · EFT</p>
+      <h1>Iniciar sesión</h1>
+      <p class="bajada">RabbitMQ, Kafka, PostgreSQL e IDaaS.</p>
+    </header>
 
     <div class="flujo">
       <div><strong>1</strong><span>Keycloak valida la identidad</span></div>
@@ -13,15 +13,13 @@
     </div>
 
     @if (autenticado()) {
-      <p class="estado ok">Sesión activa como <strong>{{ usuario() }}</strong>.</p>
-      <a class="boton" routerLink="/panel">Ir al panel</a>
+      <p class="estado">Sesión activa como <strong>{{ usuario() }}</strong>.</p>
+      <a class="boton" routerLink="/p3">Ir al panel P3</a>
     } @else {
       <button type="button" class="boton" (click)="ingresar()" [disabled]="cargando()">
         {{ cargando() ? 'Redirigiendo…' : 'Ingresar con Keycloak' }}
       </button>
-      <p class="ayuda">
-        Usuario de laboratorio: <code>admin</code> / <code>admin</code>
-      </p>
+      <p class="ayuda">Usuario de laboratorio: <code>admin</code> / <code>admin</code></p>
     }
   </section>
 </main>
