@@ -128,8 +128,15 @@
         boton.addEventListener("click", () => activar(boton.dataset.tab));
     }
 
-    const inicial = location.hash === "#kafka" ? "kafka" : "rabbit";
-    activar(inicial);
+    const soloKafka = new URLSearchParams(location.search).get("soloKafka") === "1";
+    if (soloKafka) {
+        document.querySelector('[data-tab="rabbit"]')?.setAttribute("hidden", "");
+        document.getElementById("link-rabbit-ui")?.setAttribute("hidden", "");
+        activar("kafka");
+    } else {
+        const inicial = location.hash === "#kafka" ? "kafka" : "rabbit";
+        activar(inicial);
+    }
 </script>
 </body>
 </html>
