@@ -1,5 +1,13 @@
-<iframe
-  class="p3-frame"
-  [src]="src"
-  title="Paneles Rabbit y Kafka de P3">
-</iframe>
+@if (esAdmin) {
+  <iframe
+    class="p3-frame"
+    src="/legacy/index.html?v=4"
+    title="Paneles Rabbit y Kafka de P3">
+  </iframe>
+} @else {
+  <iframe
+    class="p3-frame"
+    src="/legacy/index.html?soloKafka=1&v=4"
+    title="Panel Kafka de P3">
+  </iframe>
+}

@@ -8,7 +8,5 @@ import { KeycloakService } from '../../auth/keycloak.service';
 })
 export class P3Page {
   private readonly auth = inject(KeycloakService);
-  protected readonly src = this.auth.esAdmin()
-    ? '/legacy/index.html?v=3'
-    : '/legacy/index.html?soloKafka=1&v=3';
+  protected readonly esAdmin = this.auth.esAdmin();
 }
