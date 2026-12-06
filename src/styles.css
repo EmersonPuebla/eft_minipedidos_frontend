@@ -69,3 +69,9 @@ pre {
 @keyframes girarSesion {
   to { transform: rotate(360deg); }
 }
+
+main.transicion-sesion {
+  min-height: 100dvh;
+  align-content: center;
+  background: #000;
+}
