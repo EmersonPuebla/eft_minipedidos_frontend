@@ -1,25 +1,13 @@
 <main class="login">
   <section class="panel-p3">
-    <header>
-      <p class="eyebrow">MiniPedidos · EFT</p>
-      <h1>Iniciar sesión</h1>
-      <p class="bajada">RabbitMQ, Kafka, PostgreSQL e IDaaS.</p>
-    </header>
-
-    <div class="flujo">
-      <div><strong>1</strong><span>Keycloak valida la identidad</span></div>
-      <div><strong>2</strong><span>Angular recibe el JWT</span></div>
-      <div><strong>3</strong><span>Spring Security autoriza la API</span></div>
-    </div>
+    <h1>Iniciar sesión</h1>
 
     @if (autenticado()) {
-      <p class="estado">Sesión activa como <strong>{{ usuario() }}</strong>.</p>
       <a class="boton" routerLink="/p3">Ir al panel P3</a>
     } @else {
       <button type="button" class="boton" (click)="ingresar()" [disabled]="cargando()">
         {{ cargando() ? 'Redirigiendo…' : 'Ingresar con Keycloak' }}
       </button>
-      <p class="ayuda">Usuario de laboratorio: <code>admin</code> / <code>admin</code></p>
     }
   </section>
 </main>
