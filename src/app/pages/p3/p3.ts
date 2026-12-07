@@ -8,5 +8,5 @@ import { KeycloakService } from '../../auth/keycloak.service';
 })
 export class P3Page {
   private readonly auth = inject(KeycloakService);
-  protected readonly esAdmin = this.auth.esAdmin();
+  protected readonly puedeRabbit = this.auth.puedeRabbit();
 }

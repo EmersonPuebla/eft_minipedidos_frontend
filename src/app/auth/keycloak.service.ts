@@ -76,8 +76,20 @@ export class KeycloakService {
     return Array.isArray(roles) ? roles.map(String) : [];
   }
 
+  tieneRol(rol: string): boolean {
+    return this.roles().includes(rol) || this.roles().includes('ADMIN');
+  }
+
   esAdmin(): boolean {
     return this.roles().includes('ADMIN');
+  }
+
+  puedeRabbit(): boolean {
+    return this.tieneRol('RABBIT_ACCESS');
+  }
+
+  puedeKafka(): boolean {
+    return this.tieneRol('KAFKA_ACCESS');
   }
 
   async login(): Promise<void> {
