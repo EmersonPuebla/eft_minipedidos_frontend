@@ -82,7 +82,7 @@ export class KeycloakService {
 
   async login(): Promise<void> {
     await this.keycloak.login({
-      redirectUri: window.location.origin + '/p3'
+      redirectUri: window.location.origin + '/panel'
     });
   }
 
