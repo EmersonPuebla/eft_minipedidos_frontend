@@ -405,6 +405,8 @@
 
                     <div class="fila" style="margin-top: var(--size-s);">
                         <button type="button" id="btn-lote">Enviar 6 pedidos</button>
+                        <button type="button" id="btn-dlq-auditoria">Forzar DLQ auditoría</button>
+                        <button type="button" id="btn-dlq-notificaciones">Forzar DLQ notificaciones</button>
                     </div>
                 </details>
 
@@ -1270,6 +1272,28 @@
                 }
             });
         });
+
+        function conectarBotonDlq(idBoton, url, origen) {
+            $(idBoton).addEventListener("click", async (evento) => {
+                const boton = evento.currentTarget;
+
+                await conBoton(boton, async () => {
+                    try {
+                        const respuesta = await enviar(url, {});
+                        mostrarEstado(respuesta.mensaje);
+                        await Promise.allSettled([
+                            cargarMetricas(),
+                            cargarCola()
+                        ]);
+                    } catch (error) {
+                        mostrarEstado(`Error: ${error.message}`);
+                    }
+                });
+            });
+        }
+
+        conectarBotonDlq("btn-dlq-auditoria", "/api/demo/dlq/auditoria", "auditoria");
+        conectarBotonDlq("btn-dlq-notificaciones", "/api/demo/dlq/notificaciones", "notificaciones");
 
         $("form-consumir").addEventListener("submit", async (evento) => {
             evento.preventDefault();
