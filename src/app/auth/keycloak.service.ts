@@ -39,8 +39,13 @@ export class KeycloakService {
     const token = this.keycloak.token;
     if (token) {
       localStorage.setItem('eft_token', token);
+      const usuario = this.keycloak.tokenParsed?.['preferred_username'];
+      if (usuario) {
+        localStorage.setItem('eft_user', String(usuario));
+      }
     } else {
       localStorage.removeItem('eft_token');
+      localStorage.removeItem('eft_user');
     }
   }
 
@@ -100,6 +105,7 @@ export class KeycloakService {
 
   async logout(): Promise<void> {
     localStorage.removeItem('eft_token');
+    localStorage.removeItem('eft_user');
     await this.keycloak.logout({
       redirectUri: window.location.origin + '/login'
     });

@@ -59,6 +59,16 @@
             gap: 8px;
         }
 
+        .links .usuario {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+
         .links a {
             padding: 8px 12px;
             border: 1px solid var(--borde);
@@ -89,6 +99,7 @@
         <a id="link-kafka-ui" target="_blank" rel="noreferrer">Kafka UI</a>
         <a id="link-rabbit-ui" target="_blank" rel="noreferrer">RabbitMQ</a>
         <a href="https://keycloak.13-219-65-98.sslip.io/admin/" target="_blank" rel="noreferrer">Keycloak</a>
+        <span id="usuario-actual" class="usuario"></span>
         <a href="/logout" target="_top">Cerrar sesión</a>
     </div>
 </header>
@@ -97,6 +108,11 @@
 <iframe id="frame-kafka" data-src="/legacy/admin/index.html" title="Panel Kafka" hidden></iframe>
 
 <script>
+    const usuarioActual = localStorage.getItem("eft_user");
+    if (usuarioActual) {
+        document.getElementById("usuario-actual").textContent = usuarioActual;
+    }
+
     const botones = Array.from(document.querySelectorAll(".tabs button"));
     const frameRabbit = document.getElementById("frame-rabbit");
     const frameKafka = document.getElementById("frame-kafka");
