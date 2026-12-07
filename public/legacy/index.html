@@ -98,7 +98,7 @@
     <div class="links">
         <a id="link-kafka-ui" target="_blank" rel="noreferrer">Kafka UI</a>
         <a id="link-rabbit-ui" target="_blank" rel="noreferrer">RabbitMQ</a>
-        <a href="https://keycloak.13-219-65-98.sslip.io/admin/" target="_blank" rel="noreferrer">Keycloak</a>
+        <a id="link-keycloak" href="https://keycloak.13-219-65-98.sslip.io/admin/" target="_blank" rel="noreferrer">Keycloak</a>
         <span id="usuario-actual" class="usuario"></span>
         <a href="/logout" target="_top">Cerrar sesión</a>
     </div>
@@ -111,6 +111,10 @@
     const usuarioActual = localStorage.getItem("eft_user");
     if (usuarioActual) {
         document.getElementById("usuario-actual").textContent = usuarioActual;
+    }
+
+    if (localStorage.getItem("eft_keycloak") !== "1") {
+        document.getElementById("link-keycloak")?.setAttribute("hidden", "");
     }
 
     const botones = Array.from(document.querySelectorAll(".tabs button"));

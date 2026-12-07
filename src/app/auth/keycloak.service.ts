@@ -43,6 +43,10 @@ export class KeycloakService {
       if (usuario) {
         localStorage.setItem('eft_user', String(usuario));
       }
+      localStorage.setItem(
+        'eft_keycloak',
+        this.tieneRol('KEYCLOAK_ACCESS') ? '1' : '0'
+      );
     } else {
       localStorage.removeItem('eft_token');
       localStorage.removeItem('eft_user');
@@ -106,6 +110,7 @@ export class KeycloakService {
   async logout(): Promise<void> {
     localStorage.removeItem('eft_token');
     localStorage.removeItem('eft_user');
+    localStorage.removeItem('eft_keycloak');
     await this.keycloak.logout({
       redirectUri: window.location.origin + '/login'
     });
